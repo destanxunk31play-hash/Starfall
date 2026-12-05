@@ -1,0 +1,28 @@
+name: Build Starfall DLL
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Solution
+        run: msbuild Starfall.sln /p:Configuration=Release /p:Platform=x64
+
+      - name: Upload Starfall.dll
+        uses: actions/upload-artifact@v4
+        with:
+          name: Starfall-Release
+          path: x64/Release/Starfall.dll
